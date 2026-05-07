@@ -1,0 +1,968 @@
+/* --- Reset Dasar & Variabel --- */
+:root {
+  --primary-pink: #ff69b4; /* Hot Pink */
+  --light-pink: #ffb6c1; /* Light Pink */
+  --accent-pink: #ff1493; /* Deep Pink */
+  --text-dark: #333;
+  --text-light: #fff;
+  --bg-light: #f9f9f9;
+  --border-color: #ddd;
+  --success-green: #4caf50; /* Digunakan sedikit untuk Latihan Soal, seperti di flowchart */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+}
+
+.container {
+  width: 85%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+/* --- Header & Navigasi --- */
+header {
+  background-color: #fff;
+  padding: 20px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+
+header .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.5rem;
+  color: var(--primary-pink);
+  font-weight: 600;
+}
+
+.logo span {
+  color: var(--accent-pink);
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+/* Top Navigation in Corner */
+.top-nav {
+  position: fixed;
+  top: 12px;
+  right: 18px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 16px;
+  border-radius: 40px;
+  box-shadow: 0 4px 20px rgba(255, 105, 180, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.top-nav ul {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.top-nav a {
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #333;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 6px 10px;
+}
+
+.top-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-pink);
+  transition: width 0.3s ease;
+}
+
+.top-nav a:hover::after,
+.top-nav a.active::after {
+  width: 100%;
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+  color: var(--primary-pink);
+}
+
+/* Ripple Effect untuk Tombol Navigasi */
+.top-nav a {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 20, 147, 0.6);
+  transform: scale(0);
+  animation: ripple 0.8s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Bounce & Pop Effect */
+.nav-bounce {
+  animation: navBounce 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+@keyframes navBounce {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2) rotateZ(-5deg);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.15) rotateZ(5deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Floating Flowers Animation */
+.flower-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.flower {
+  position: fixed;
+  font-size: 2.5rem;
+  opacity: 0.7;
+  animation: float 8s infinite ease-in-out;
+  filter: drop-shadow(0 2px 4px rgba(255, 105, 180, 0.2));
+}
+
+.flower1 {
+  top: 10%;
+  left: 5%;
+  animation:
+    float 8s infinite ease-in-out,
+    sway 4s infinite ease-in-out;
+  animation-delay: 0s;
+}
+
+.flower2 {
+  top: 25%;
+  right: 8%;
+  animation:
+    float 10s infinite ease-in-out,
+    sway 5s infinite ease-in-out;
+  animation-delay: 1s;
+}
+
+.flower3 {
+  top: 15%;
+  left: 50%;
+  animation:
+    float 9s infinite ease-in-out,
+    sway 4.5s infinite ease-in-out;
+  animation-delay: 2s;
+}
+
+.flower4 {
+  top: 35%;
+  right: 15%;
+  animation:
+    float 11s infinite ease-in-out,
+    sway 5.5s infinite ease-in-out;
+  animation-delay: 3s;
+}
+
+.flower5 {
+  top: 5%;
+  left: 75%;
+  animation:
+    float 8.5s infinite ease-in-out,
+    sway 4.2s infinite ease-in-out;
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(15px);
+  }
+  75% {
+    transform: translateX(-15px);
+  }
+}
+
+nav ul {
+  display: none;
+}
+
+nav a {
+  font-weight: 400;
+  padding: 5px 10px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--primary-pink);
+  border-bottom: 2px solid var(--primary-pink);
+}
+
+/* --- Hero Section --- */
+.hero {
+  background: linear-gradient(135deg, var(--light-pink) 0%, #fff 100%);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  color: var(--accent-pink);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 30px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-start {
+  display: inline-block;
+  padding: 15px 35px;
+  background-color: var(--accent-pink);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+}
+
+.btn-start:hover {
+  background-color: var(--primary-pink);
+  transform: translateY(-3px);
+}
+
+/* --- Content Sections (Materi) --- */
+.content-section {
+  padding: 80px 0;
+}
+
+.content-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--text-dark);
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.content-section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: var(--primary-pink);
+  margin: 10px auto 0;
+}
+
+/* Learning Flow (Gaya Kartu seperti Flowchart) */
+.learning-flow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid var(--light-pink);
+}
+
+.card h3 {
+  color: var(--primary-pink);
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.card ul li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.card .icon {
+  margin-right: 10px;
+}
+
+.notif {
+  font-size: 0.85rem;
+  color: var(--accent-pink);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.btn-sub {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 18px;
+  background-color: #fff;
+  color: var(--primary-pink);
+  border: 2px solid var(--primary-pink);
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.btn-sub:hover {
+  background-color: var(--primary-pink);
+  color: #fff;
+}
+
+/* Selection Area (Submateri Grid) */
+.selection-area {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.selection-area h4 {
+  margin-bottom: 30px;
+  color: #555;
+  letter-spacing: 1px;
+}
+
+.submateri-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.sub-item {
+  background-color: var(--bg-light);
+  padding: 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 2px solid transparent;
+}
+
+.sub-item:hover {
+  border-color: var(--light-pink);
+  background-color: #fff;
+  transform: scale(1.05);
+}
+
+.icon-big {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* --- Latihan Soal Section --- */
+.feature-section {
+  background-color: #fff;
+}
+
+.feature-layout {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+.feature-text {
+  flex: 1;
+}
+
+.feature-text h2::after {
+  margin-left: 0; /* Alirkan garis ke kiri */
+}
+
+.feature-text ul {
+  margin: 20px 0 30px;
+}
+
+.feature-text ul li {
+  font-weight: 600;
+  color: var(--accent-pink);
+}
+
+.feature-card {
+  flex: 1;
+  background-color: #f0fdf4; /* Hijau pucat seperti warna di flowchart */
+  padding: 40px;
+  border-radius: 15px;
+  border: 2px solid #bef264; /* Hijau muda */
+}
+
+.feature-card.highlight {
+  background-color: #fffaf0; /* Sedikit krem untuk highlight */
+  border: 2px solid #ffd700; /* Emas, agar tidak terlalu banyak hijau */
+}
+
+.feature-card.highlight h3 {
+  color: #b8860b; /* Emas Gelap */
+}
+
+.btn-action {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: var(--success-green);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 5px;
+}
+
+.btn-action:hover {
+  opacity: 0.8;
+}
+
+.statistika-hero {
+  background: linear-gradient(135deg, #ffe0f0 0%, #fff 55%, #fffbfd 100%);
+  padding: 80px 0 60px;
+}
+
+.statistika-hero .hero-content {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.statistika-hero h2 {
+  color: var(--accent-pink);
+  margin-bottom: 15px;
+}
+
+.statistika-hero p {
+  color: #555;
+  font-size: 1.05rem;
+  margin-bottom: 25px;
+}
+
+.hero-cards {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.hero-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(255, 105, 180, 0.12);
+  border: 1px solid rgba(255, 20, 147, 0.12);
+}
+
+.hero-card h3 {
+  margin-bottom: 10px;
+  color: var(--primary-pink);
+}
+
+.hero-card-pink {
+  background: rgba(255, 182, 193, 0.18);
+}
+
+.hero-card-green {
+  background: #f0fdf4;
+  border-color: rgba(76, 175, 80, 0.2);
+}
+
+.overview-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  margin-bottom: 40px;
+}
+
+.overview-card h2 {
+  color: var(--primary-pink);
+  margin-bottom: 15px;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-bottom: 40px;
+}
+
+.detail-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+}
+
+.detail-card h3 {
+  margin-bottom: 15px;
+}
+
+.sub-grid {
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  margin-top: 20px;
+}
+
+.sub-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sub-card h4 {
+  margin-bottom: 12px;
+  color: var(--accent-pink);
+}
+
+.sub-card ul {
+  margin-top: 10px;
+}
+
+.sub-card ul li {
+  margin-bottom: 8px;
+}
+
+.content-block {
+  margin-bottom: 40px;
+}
+
+.content-block h3 {
+  margin-bottom: 15px;
+  color: var(--primary-pink);
+}
+
+.method-list li {
+  margin-bottom: 14px;
+  padding-left: 10px;
+  position: relative;
+}
+
+.method-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent-pink);
+}
+
+.note {
+  margin-top: 20px;
+  font-style: italic;
+  color: #666;
+}
+
+.action-row {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.formula {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  text-align: center;
+  font-style: italic;
+  border-left: 4px solid var(--primary-pink);
+}
+
+.icon-header {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+  text-align: center;
+  line-height: 1;
+}
+
+.single-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  max-width: 900px;
+  margin: 20px auto;
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+table thead {
+  background-color: var(--light-pink);
+  color: var(--text-dark);
+}
+
+table th {
+  padding: 12px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid var(--primary-pink);
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.example-section {
+  margin: 30px 0;
+  padding: 25px;
+  background-color: #fff;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+}
+
+.example-section h5 {
+  margin-bottom: 15px;
+  color: var(--primary-pink);
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.bar-label {
+  width: 120px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.bar-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.bar {
+  height: 30px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.bar:hover {
+  opacity: 0.8;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+}
+
+.bar-value {
+  min-width: 30px;
+  font-weight: 600;
+  color: var(--accent-pink);
+}
+
+.line-chart {
+  margin: 20px 0;
+}
+
+.line-chart svg {
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+}
+
+.pie-chart {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pie-chart svg {
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.notation-image {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 25px auto 0;
+  padding: 10px;
+  background-color: #fff;
+  border-radius: 15px;
+  border: 2px solid var(--border-color);
+  display: block;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Footer (Selesai) --- */
+footer {
+  background-color: #333;
+  color: #fff;
+  padding: 50px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer a.btn-finish {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 20px;
+  background-color: #fff;
+  color: #333;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+footer a.btn-finish:hover {
+  background-color: var(--accent-pink);
+  color: #fff;
+}
+
+/* --- Quiz Styles --- */
+.quiz-question {
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.quiz-question p {
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: var(--primary-pink);
+}
+
+.quiz-question label {
+  display: block;
+  margin-bottom: 8px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.quiz-question label:hover {
+  background-color: #f9f9f9;
+}
+
+.quiz-question textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  resize: vertical;
+}
+
+#results {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+#results h4 {
+  color: var(--primary-pink);
+  margin-bottom: 15px;
+}
+
+#results h5 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: var(--accent-pink);
+}
+
+#results ul {
+  margin-left: 20px;
+}
+
+#results li {
+  margin-bottom: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* --- Video Section --- */
+.video-grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 30px;
+}
+
+.video-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 2px solid var(--border-color);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.video-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 35px rgba(255, 105, 180, 0.2);
+  border-color: var(--primary-pink);
+}
+
+.video-icon {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  line-height: 1;
+}
+
+.video-card h3 {
+  color: var(--primary-pink);
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+.video-card p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.btn-video {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: var(--primary-pink);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-video:hover {
+  background-color: var(--accent-pink);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+}
